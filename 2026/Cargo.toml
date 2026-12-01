@@ -4,7 +4,13 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
+itertools = "0.15.0"
 
 [[bin]]
 name = "day01"
 path = "src/day01.rs"
+
+# This version is cleaner, but a bit slower and depends on itertools for lazyness
+[[bin]]
+name = "day01-itertools"
+path = "src/day01-itertools.rs"
