@@ -16,6 +16,19 @@ cargo run --release --bin day01
 cargo test --bin day01
 ```
 
+## Benchmarking
+
+Every day binary accepts `--bench [iterations]` (default 100000). It runs parsing,
+part 1 and part 2 that many times and prints the average times plus a README
+performance table line:
+
+```bash
+cargo run --release --bin day01 -- --bench 100000
+```
+
+Results must be stable across iterations; iterations producing a different
+result are skipped with a warning.
+
 ## ENV Variables
 
 `INPUT` can be set to provide a path to a specific file as input. Otherwise, `inputs/day{ID}.txt` will be used.
