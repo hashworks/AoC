@@ -205,12 +205,10 @@ mod tests {
                 .unwrap(),
             5
         );
-        // Note: This test fails, but my input solution was correct.
-        // Needs further debugging.
-        // assert_eq!(
-        //     day.parse_and_solve_part2(format!("{}_test10", ID).as_str())
-        //         .unwrap(),
-        //     196
-        // );
+        assert_eq!(
+            day.parse_and_solve_part2(format!("{}_test17", ID).as_str())
+                .unwrap(),
+            196
+        );
     }
 }
