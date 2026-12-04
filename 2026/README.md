@@ -42,7 +42,7 @@ Times are normalized from input download to correct answer, not the release time
 |   01 | 00:01:48 | 00:03:10 |       |
 |   02 | 00:25:08 | 00:43:19 |       |
 |   03 | 00:38:16 | 01:43:22 |       |
-|   04 |          |          |       |
+|   04 | 01:06:58 | 01:09:35 |       |
 |   05 |          |          |       |
 |   06 |          |          |       |
 |   07 |          |          |       |
@@ -56,18 +56,18 @@ Times are normalized from input download to correct answer, not the release time
 
 Please note that the following numbers are relative, and should only be used to compare the performance between commits and days.
 
-|  Day | Parsing |  Part 1 |    Part 2 |             Notes |
-| ---: | ------: | ------: | --------: | ----------------: |
-|   01 | 61.30µs | 21.92µs |   21.45µs |                   |
-|   01 | 60.13µs | 25.83µs |   25.78µs | Itertools version |
-|   02 |  5.58µs |  0.75µs |  416.80µs |                   |
-|   03 | 61.41µs | 76.42µs | 5314.73µs |                   |  |
-|   04 |         |         |           |                   |
-|   05 |         |         |           |                   |
-|   06 |         |         |           |                   |
-|   07 |         |         |           |                   |
-|   08 |         |         |           |                   |
-|   09 |         |         |           |                   |
-|   10 |         |         |           |                   |
-|   11 |         |         |           |                   |
-|   12 |         |         |           |                   |
+|  Day |  Parsing |   Part 1 |    Part 2 |             Notes |
+| ---: | -------: | -------: | --------: | ----------------: |
+|   01 |  61.30µs |  21.92µs |   21.45µs |                   |
+|   01 |  60.13µs |  25.83µs |   25.78µs | Itertools version |
+|   02 |   5.58µs |   0.75µs |  416.80µs |                   |
+|   03 |  61.41µs |  76.42µs | 5314.73µs |                   |
+|   04 | 276.16µs | 105.82µs |  154.76µs |                   |
+|   05 |          |          |           |                   |
+|   06 |          |          |           |                   |
+|   07 |          |          |           |                   |
+|   08 |          |          |           |                   | v |
+|   09 |          |          |           |                   |
+|   10 |          |          |           |                   |
+|   11 |          |          |           |                   |
+|   12 |          |          |           |                   |
