@@ -63,7 +63,7 @@ Please note that the following numbers are relative, and should only be used to 
 |   02 |   5.58µs |   0.75µs |  416.80µs |                   |
 |   03 |  61.41µs |  76.42µs | 5314.73µs |                   |
 |   04 | 276.16µs | 105.82µs |  154.76µs |                   |
-|   05 |   7.21µs |  53.45µs | 2229.49µs |                   |
+|   05 |   4.66µs |  11.62µs |  275.04µs |                   |
 |   06 |          |          |           |                   |
 |   07 |          |          |           |                   |
 |   08 |          |          |           |                   |

@@ -19,7 +19,9 @@ type Output = usize;
 
 struct Day {}
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+const MAX: usize = 9999;
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 enum Op {
     Append(usize),
     Mul(usize),
@@ -34,22 +36,42 @@ impl Op {
         match self {
             Op::Append(d) => {
                 let r = input * 10 + d;
-                if r > 9999 { input } else { r }
+                if r > MAX { input } else { r }
             }
             Op::Mul(d) => {
                 let r = input * d;
-                if r > 9999 { input } else { r }
+                if r > MAX { input } else { r }
             }
             Op::Div(d) => input / d,
             Op::Backspace => input / 10,
-            Op::Replace(a, b) => input
-                .to_string()
-                .replace(&a.to_string(), &b.to_string())
-                .parse()
-                .unwrap_or(input),
+            Op::Replace(a, b) => {
+                let mut r = 0usize;
+                let mut scale = 1usize;
+                let mut x = input;
+                if x == 0 {
+                    return if a == 0 { b } else { 0 };
+                }
+                while x > 0 {
+                    let d = x % 10;
+                    r += if d == a { b } else { d } * scale;
+                    scale *= 10;
+                    x /= 10;
+                }
+                r
+            }
             Op::Octal => {
-                let r = format!("{:o}", input).parse().unwrap_or(input);
-                if r > 9999 { input } else { r }
+                let mut r = 0usize;
+                let mut scale = 1usize;
+                let mut x = input;
+                if x == 0 {
+                    return 0;
+                }
+                while x > 0 {
+                    r += (x & 7) * scale;
+                    scale *= 10;
+                    x >>= 3;
+                }
+                if r > MAX { input } else { r }
             }
         }
     }
@@ -115,19 +137,28 @@ impl AoCDay<Input, Output> for Day {
     }
 
     fn part2(&self, input: &Input) -> Result<Output, Box<dyn Error>> {
-        let mut seen = HashSet::<usize>::new();
-        seen.insert(0);
-        rec_apply(0, input, &mut seen);
-        Ok(seen.iter().sum())
-    }
-}
+        let mut seen = vec![false; MAX + 1];
+        seen[0] = true;
+        let mut queue = vec![0usize];
 
-fn rec_apply(i: usize, ops: &Input, seen: &mut HashSet<usize>) {
-    for op in ops {
-        let new_i = op.apply(i);
-        if seen.insert(new_i) {
-            rec_apply(new_i, ops, seen);
+        let mut head = 0;
+        while head < queue.len() {
+            let i = queue[head];
+            head += 1;
+            for op in input {
+                let new_i = op.apply(i);
+                if !seen[new_i] {
+                    seen[new_i] = true;
+                    queue.push(new_i);
+                }
+            }
         }
+
+        Ok(seen
+            .iter()
+            .enumerate()
+            .map(|(i, seen)| if *seen { i } else { 0 })
+            .sum())
     }
 }
 
