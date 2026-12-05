@@ -43,7 +43,7 @@ Times are normalized from input download to correct answer, not the release time
 |   02 | 00:25:08 | 00:43:19 |       |
 |   03 | 00:38:16 | 01:43:22 |       |
 |   04 | 01:06:58 | 01:09:35 |       |
-|   05 |          |          |       |
+|   05 | 00:46:31 | 01:14:36 |       |
 |   06 |          |          |       |
 |   07 |          |          |       |
 |   08 |          |          |       |
@@ -63,10 +63,10 @@ Please note that the following numbers are relative, and should only be used to 
 |   02 |   5.58µs |   0.75µs |  416.80µs |                   |
 |   03 |  61.41µs |  76.42µs | 5314.73µs |                   |
 |   04 | 276.16µs | 105.82µs |  154.76µs |                   |
-|   05 |          |          |           |                   |
+|   05 |   7.21µs |  53.45µs | 2229.49µs |                   |
 |   06 |          |          |           |                   |
 |   07 |          |          |           |                   |
-|   08 |          |          |           |                   | v |
+|   08 |          |          |           |                   |
 |   09 |          |          |           |                   |
 |   10 |          |          |           |                   |
 |   11 |          |          |           |                   |

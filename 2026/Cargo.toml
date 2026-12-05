@@ -4,7 +4,8 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
-itertools = "0.15.0"
+itertools = "0.15.0" # day01, day03
+nom = "8.0.0"        # day5
 
 [[bin]]
 name = "day01"
@@ -26,3 +27,7 @@ path = "src/day03.rs"
 [[bin]]
 name = "day04"
 path = "src/day04.rs"
+
+[[bin]]
+name = "day05"
+path = "src/day05.rs"
